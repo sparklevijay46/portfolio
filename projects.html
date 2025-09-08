@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vijay Portfolio - Projects</title>
+  
+  <link rel="stylesheet" href="style.css">
+  <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/swiper/swiper-bundle.min.css"
+    />
+      <!-- AOS CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<style>
+
+    header {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    header h1 {
+      font-size: 2rem;
+      color: var(--text);
+    }
+
+    .projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.project-card {
+  background: var(--surface, #111827);
+  color: var(--text, #e5e7eb);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+}
+
+.project-image {
+  height: 200px;
+  background: #ccc url('https://via.placeholder.com/400x200') center/cover no-repeat;
+}
+
+.project-content {
+  padding: 20px;
+}
+
+.project-content h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.project-content p {
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.tech-tags span {
+  background: #1f2937;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.project-links {
+  margin-top: 1rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.project-links a.demo {
+  background: #a2e9fe; /* blue */
+  color: #132e35;
+  border: 1px solid #cfcfcf;
+  text-decoration: none;
+}
+
+.project-links a.demo:hover {
+  border: 1px solid #cfcfcf;
+  box-shadow: 0 0 10px #cfcfcf;
+}
+
+.project-links a.code {
+  border: 1px solid #cfcfcf;
+  color: #cfcfcf;
+  text-decoration: none;
+}
+
+.project-links a.code:hover {
+  border-color: #a2e9fe;
+  color: #a2e9fe;
+  box-shadow: 0 0 10px #a2e9fe;
+}
+/* ===== MODAL ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: #1f2937;
+  color: #fff;
+  max-width: 600px;
+  width: 90%;
+  border-radius: 12px;
+  padding: 2rem;
+  position: relative;
+  animation: fadeInUp 0.3s ease;
+}
+
+.modal-content h2 {
+  margin-bottom: 0.8rem;
+}
+
+.modal-content p {
+  margin-bottom: 1.2rem;
+}
+
+.modal-content .tech-tags {
+  margin-bottom: 1.2rem;
+}
+
+.modal-content .project-links {
+  margin-top: 1rem;
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.modal-close:hover {
+  transform: rotate(90deg);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+</style>
+<body>
+
+  <!-- ===== NAVBAR START ===== -->
+  <nav class="navbar" role="navigation" aria-label="Main">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="dot" aria-hidden="true"></span>
+        <span>ᐯIᒍᗩY | Projects ⚛</span>
+      </a>
+
+      <!-- Desktop links -->
+      <div class="nav-links" aria-hidden="true">
+        <a href="index.html">Home</a>
+        <a href="artgallery.html">Arts</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="btn-primary">Let’s Talk</a>
+      </div>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+        <span class="ham-lines" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile overlay + panel -->
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="mobile-panel" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile menu">
+    <nav class="mobile-links">
+      <a href="index.html">Home</a>
+      <a href="index.html">Home</a>
+      <a href="artgallery.html">Arts</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="mobile-footer">
+      <a href="contact.html" class="btn">Let’s Talk</a>
+      <a href="mailto:sparklevijay46@gmail.com" class="btn" >Email</a>
+    </div>
+  </aside>
+  <!-- ===== NAVBAR END ===== -->
+
+  <!-- Page Content -->
+<main style="padding:60px 20px;">
+  <h1 style="text-align:center; font-size:2.5rem; margin-bottom:40px;">My Projects</h1>
+  <div class="projects-grid"></div>
+
+<div class="quote-bar">
+  <p id="quote-text"></p>
+</div>
+<!-- ===== MODAL STRUCTURE ===== -->
+<div class="modal" id="project-modal">
+  <div class="modal-content">
+    <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+    <h2 id="modal-title"></h2>
+    <img id="modal-image" src="" alt="Project image" style="width:100%; border-radius:8px; margin-bottom:1rem;">
+    <p id="modal-description"></p>
+    <div class="tech-tags" id="modal-tech"></div>
+    <div class="project-links">
+      <a id="modal-demo" href="#" class="demo" target="_blank">
+        <i class="fas fa-external-link-alt"></i> Live Demo
+      </a>
+      <a id="modal-code" href="#" class="code" target="_blank">
+        <i class="fab fa-github"></i> Code
+      </a>
+    </div>
+  </div>
+</div>
+
+  <script>
+    
+// Project data
+const projects = [
+  {
+    title: "E-Commerce Platform",
+    description: "Full-stack e-commerce solution with modern design and seamless user experience.",
+    image: "img/pj1.webp", // replace with your image
+    tech: ["React", "Node.js", "PostgreSQL", "Stripe"],
+    demoLink: "https://futura-cart-ai.lovable.app/",
+    codeLink: "https://futura-cart-ai.lovable.app/"
+  },
+  {
+    title: "Portfolio Website",
+    description: "Personal portfolio showcasing art and coding projects with smooth animations.",
+    image: "img/pj3.webp",
+    tech: ["HTML", "CSS", "JavaScript"],
+    demoLink: "#",
+    codeLink: "#"
+  },
+  {
+    title: "Futuristic Art-Gallery",
+    description: "Real-time analytics dashboard with beautiful data visualizations.",
+    image: "img/pj2.webp",
+    tech: ["HTML", "CSS", "JavaScript"],
+    demoLink: "#",
+    codeLink: "#"
+  }
+];
+
+// Generate project cards
+const projectsGrid = document.querySelector(".projects-grid");
+const modal = document.getElementById("project-modal");
+const modalTitle = document.getElementById("modal-title");
+const modalImage = document.getElementById("modal-image");
+const modalDescription = document.getElementById("modal-description");
+const modalTech = document.getElementById("modal-tech");
+const modalDemo = document.getElementById("modal-demo");
+const modalCode = document.getElementById("modal-code");
+const modalClose = document.getElementById("modal-close");
+
+
+projects.forEach(project => {
+  const div = document.createElement("div");
+  div.classList.add("project-card");
+  div.innerHTML = `
+    <div class="project-image" style="background-image:url('${project.image}')"></div>
+    <div class="project-content">
+      <h3>${project.title}</h3>
+      <p>${project.description}</p>
+      <div class="tech-tags">
+        ${project.tech.map(t => `<span>${t}</span>`).join("")}
+      </div>
+      <div class="project-links">
+        <a href="${project.demoLink}" class="demo" target="_blank">
+          <i class="fas fa-external-link-alt"></i> Live Demo
+        </a>
+        <a href="${project.codeLink}" class="code" target="_blank">
+          <i class="fab fa-github"></i> Code
+        </a>
+      </div>
+    </div>
+  `;
+
+  // Click handler for modal
+  div.addEventListener("click", () => {
+    modalTitle.textContent = project.title;
+    modalImage.src = project.image;
+    modalDescription.textContent = project.description;
+    modalTech.innerHTML = project.tech.map(t => `<span>${t}</span>`).join("");
+    modalDemo.href = project.demoLink;
+    modalCode.href = project.codeLink;
+    modal.classList.add("active");
+  });
+
+  projectsGrid.appendChild(div);
+});
+
+// Close modal
+modalClose.addEventListener("click", () => modal.classList.remove("active"));
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) modal.classList.remove("active");
+});
+</script>
+
+
+  </script>
+    <!-- AOS Script -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1200, // animation speed
+      once: true      // only animate once
+    });
+  </script>
+
+  <script src="script.js"></script>
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

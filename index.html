@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vijay Portfolio - Home</title>
+  
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css"/>
+
+  <!-- AOS CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"/>
+</head>
+<style>
+
+</style>
+<body>
+
+  <!-- ===== NAVBAR START ===== -->
+  <nav class="navbar" role="navigation" aria-label="Main">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="dot" aria-hidden="true"></span>
+        <span>ᐯIᒍᗩY | Portfolio &lt/&gt</span>
+      </a>
+
+      <!-- Desktop links -->
+      <div class="nav-links" aria-hidden="true">
+        <a href="index.html">Home</a>
+        <a href="artgallery.html">Arts</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="btn-primary">Let’s Talk</a>
+      </div>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+        <span class="ham-lines" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile overlay + panel -->
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="mobile-panel" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile menu">
+    <nav class="mobile-links">
+      <a href="index.html">Home</a>
+      <a href="index.html">Home</a>
+      <a href="artgallery.html">Arts</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="mobile-footer">
+      <a href="contact.html" class="btn">Let’s Talk</a>
+      <a href="mailto:sparklevijay46@gmail.com" class="btn">Email</a>
+    </div>
+  </aside>
+  <!-- ===== NAVBAR END ===== -->
+
+  <!-- Page Content -->
+<main>
+  <!-- Intro with fade effect -->
+  
+
+  <!-- Container (Left + Right sections) -->
+  <div class="container">
+    
+    <!-- Left Side -->
+    <div class="left">
+      <div class="intro" data-aos="slide-right"> 
+    <h1 class="header-title" style="font-size: 70px; margin-bottom: 0px;">Hello,</h1> 
+    <h1><span id="introText"></span><span class="cursor">|</span></h1> 
+  </div> 
+      <section  data-aos="zoom-in">
+        <p>
+          A Computer Science student passionate about web development and art.  
+          I love blending creativity with code to build visually engaging websites and applications.
+        </p>
+      </section>
+
+      <!-- Social Icons -->
+      <div class="social-icons">
+        <div class="wrap" data-aos="fade-up" data-aos-delay="0">
+          <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in linkedin-gradient"></i></a>
+        </div>
+        <div class="wrap" data-aos="fade-up" data-aos-delay="150">
+          <a href="https://github.com" target="_blank"><i class="fab fa-github github-gradient"></i></a>
+        </div>
+        <div class="wrap" data-aos="fade-up" data-aos-delay="300">
+          <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram insta-gradient"></i></a>
+        </div>
+        <div class="wrap" data-aos="fade-up" data-aos-delay="450">
+          <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f fb-gradient"></i></a>
+        </div>
+        <div class="wrap" data-aos="fade-up" data-aos-delay="600">
+          <a href="https://whatsapp.com" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side -->
+    <div class="right" data-aos="fade-up">
+      <img src="/img/man.webp" alt="Profile Image">
+    </div>
+  </div>
+</main>
+<!-- ===== QUOTE BAR ===== -->
+<div class="quote-bar">
+  <p id="quote-text"></p>
+</div>
+
+  <!-- AOS Script -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1200, // animation speed
+      once: true      // only animate once
+    });
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>

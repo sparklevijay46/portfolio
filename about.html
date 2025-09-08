@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vijay Portfolio - Home</title>
+  
+  <link rel="stylesheet" href="style.css">
+  <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/swiper/swiper-bundle.min.css"
+    />
+     <!-- AOS CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+
+  <!-- AOS Script -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  
+</head>
+<style>
+
+/* Hamburger button */
+.hamburger{
+  position:relative; 
+  width:40px; height:40px;
+  display:grid; 
+  place-items:center;
+  border-radius:.8rem; 
+  border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.03); 
+  cursor:pointer;
+}
+.hamburger:focus{
+  outline:none; 
+  box-shadow:0 0 0 3px #afb3b7;
+}
+.ham-lines{ width:22px; 
+    height:16px; 
+    position:relative; }
+.ham-lines span{
+  position:absolute; 
+  left:0; right:0; height:2px; 
+  background:var(--text); 
+  border-radius:2px;
+  transition:transform .25s ease, opacity .2s ease, top .25s ease;
+}
+.ham-lines span:nth-child(1){ top:0; }
+.ham-lines span:nth-child(2){ top:7px; }
+.ham-lines span:nth-child(3){ top:14px; }
+.hamburger[aria-expanded="true"] .ham-lines span:nth-child(1){ top:7px; transform:rotate(45deg); }
+.hamburger[aria-expanded="true"] .ham-lines span:nth-child(2){ opacity:0; }
+.hamburger[aria-expanded="true"] .ham-lines span:nth-child(3){ top:7px; transform:rotate(-45deg); }
+
+/* Mobile panel + backdrop */
+.backdrop{
+  position:fixed; inset:0; 
+  background:rgba(0,0,0,.45);
+  opacity:0; 
+  pointer-events:none; 
+  transition:opacity .2s ease;
+}
+.backdrop.show{ opacity:1; pointer-events:auto; }
+
+.mobile-panel{
+  position:fixed; inset:0 0 0 auto;
+   width:min(85%, 360px);
+  background:var(--surface);
+   border-left:1px solid rgba(255,255,255,.08);
+  transform:translateX(100%);
+   transition:transform .25s ease;
+  display:flex;
+   flex-direction:column;
+   padding:1rem;
+   z-index: 900;
+}
+.mobile-panel.open{ transform:translateX(0); }
+.mobile-links{
+  display:flex;
+   flex-direction:column; 
+   margin-top:.5rem;
+}
+.mobile-links a{
+  padding:.9rem 1rem; text-decoration:none;
+   color:var(--text);
+  border-radius:.8rem; 
+  border:1px solid transparent;
+}
+.mobile-links a:hover, .mobile-links a:focus{
+  background:rgba(255,255,255,.05); outline:none; border-color:rgba(255,255,255,.08);
+}
+.mobile-footer{
+  margin-top:auto; display:flex; gap:.9rem;
+  
+}
+.mobile-footer a{
+  color:var(--text); 
+  text-decoration:none; 
+  border: 2px solid #fff;
+  padding:.5rem .7rem; 
+  border-radius:.6rem;
+  position: relative;
+  transition: color 0.3s ease;
+}
+.mobile-footer a:hover{
+  box-shadow: 0 0 5px #e5e7eb, 0 0 20px #0d1f23, 0 0 30px #0d1f23;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (min-width: 900px){
+  .hamburger{ display:none; }
+  .nav-links{ display:flex; }
+  .backdrop, .mobile-panel{ display:none; }
+}
+  /* Base section */
+.about-section {
+  padding: 4rem 2rem;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+/* Container layout */
+.about-container {
+  max-width: 1100px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14rem;
+  align-items: center;
+}
+
+.about-text h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.about-text p {
+  margin-bottom: 1rem;
+  line-height: 1.6;
+  color: #e5e7eb;
+}
+
+.about-text .btn-primary {
+  display: inline-block;
+  padding: .6rem 1.2rem;
+  border: 2px solid #fff;
+  border-radius: .5rem;
+  text-decoration: none;
+  color: #132e35;
+  transition: 0.3s;
+  font-size: 14px;
+  margin-right: 2rem;
+  background-color: #a2e9fe;
+}
+
+.about-text .btn-primary:hover {
+  color: #132e35;
+  box-shadow: 0 0 10px #fff;
+}
+
+.about-text .btn-sec{
+  display: inline-block;
+  padding: .6rem 1.2rem;
+  border: 2px solid #fff;
+  border-radius: .5rem;
+  text-decoration: none;
+  color: #fff;
+  transition: 0.3s;
+  font-size: 14px;
+}
+.about-text .btn-sec:hover {
+  box-shadow: 0 0 10px #a2e9fe;
+  color: #a2e9fe;
+  border: 2px solid #a2e9fe;
+}
+/* Image */
+.about-image img {
+  width: 100%;
+  max-width: 380px;
+  border-radius: 1rem;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+
+
+/* 📱 Mobile Responsive */
+@media (max-width: 768px) {
+  .about-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .about-text h2 {
+    font-size: 1.8rem;
+  }
+
+  .about-text p {
+    font-size: 1rem;
+  }
+
+  .about-text .btn-primary {
+    padding: .5rem 1rem;
+    font-size: .95rem;
+  }
+
+  .social-links {
+    justify-content: center;
+    flex-wrap: wrap; /* wraps icons if small screens */
+    gap: .7rem;
+  }
+
+  .about-image img {
+    margin: 0 auto;
+    margin-top: 1.5rem;
+    max-width: 280px;
+  }
+}
+
+/* 📱 Extra small screens */
+@media (max-width: 480px) {
+  .about-text h2 {
+    font-size: 1.5rem;
+  }
+
+  .about-text p {
+    font-size: .9rem;
+  }
+
+  .social-links a {
+    font-size: 1.3rem;
+  }
+}
+
+
+</style>
+<body>
+
+  <!-- ===== NAVBAR START ===== -->
+  <nav class="navbar" role="navigation" aria-label="Main">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="dot" aria-hidden="true"></span>
+        <span>ᐯIᒍᗩY | About 🛈</span>
+      </a>
+
+      <!-- Desktop links -->
+      <div class="nav-links" aria-hidden="true">
+        <a href="index.html">Home</a>
+        <a href="artgallery.html">Arts</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="btn-primary">Let’s Talk</a>
+      </div>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+        <span class="ham-lines" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile overlay + panel -->
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="mobile-panel" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile menu">
+    <nav class="mobile-links">
+      <a href="index.html">Home</a>
+      <a href="index.html">Home</a>
+      <a href="artgallery.html">Arts</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="mobile-footer">
+      <a href="contact.html" class="btn">Let’s Talk</a>
+      <a href="mailto:sparklevijay46@gmail.com" class="btn" >Email</a>
+    </div>
+  </aside>
+  <!-- ===== NAVBAR END ===== -->
+
+  <!-- Page Content -->
+  <main>
+  <section id="about" class="about-section">
+    <div class="about-container"data-aos="zoom-in" data-aos-delay="100">
+      <!-- Left: About Text -->
+      <div class="about-text">
+        <h2>About Me</h2>
+        <p>
+          Hi, I'm <strong>K Vijay</strong>, a Computer Science and Engineering student 
+          with a passion for <strong>coding</strong> and <strong>art</strong>.  
+          I love building creative web projects and exploring new artistic styles 
+          such as portraits, sketches, and mandalas.
+        </p>
+        <p>
+          My vision is to merge technology and creativity to create impactful 
+          digital experiences that inspire people.
+        </p>
+        <a href="contact.html" class="btn-primary">Let’s Connect</a>
+        <a href="contact.html" class="btn-sec">Download CV</a>
+
+        <!-- Social Media Links -->
+        <div class="social-icons">
+        <div class="wrap" data-aos="fade-up" data-aos-delay="0">
+          <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in linkedin-gradient"></i></a>
+        </div>
+        <div class="wrap" data-aos="fade-up" data-aos-delay="150">
+          <a href="https://github.com" target="_blank"><i class="fab fa-github github-gradient"></i></a>
+        </div>
+        <div class="wrap" data-aos="fade-up" data-aos-delay="300">
+          <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram insta-gradient"></i></a>
+        </div>
+        <div class="wrap" data-aos="fade-up" data-aos-delay="450">
+          <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f fb-gradient"></i></a>
+        </div>
+        <div class="wrap" data-aos="fade-up" data-aos-delay="600">
+          <a href="https://whatsapp.com" target="_blank"><i class="fab fa-whatsapp wp-gradient"></i></a>
+        </div>
+        </div>
+      </div>
+      
+      <!-- Right: Image -->
+      <div class="about-image"data-aos="flip-left" data-aos-delay="500">
+        <img src="/img/artist.webp" alt="Vijay portrait">
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== QUOTE BAR ===== -->
+<div class="quote-bar">
+  <p id="quote-text"></p>
+</div>
+
+<!-- Font Awesome for Icons -->
+<script>
+    AOS.init({
+      duration: 1200, // animation speed
+      once: true      // only animate once
+    });
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
