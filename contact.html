@@ -166,7 +166,7 @@ textarea {
     </nav>
     <div class="mobile-footer">
       <a href="contact.html" class="btn">Let’s Talk</a>
-      <a href="mailto:sparklevijay46@gmail.com.com?subject=Hello&body=I want to contact you." class="btn">Email</a>
+      <a href="mailto:kumarvijay007001@gmail.com.com?subject=Hello&body=I want to contact you." class="btn">Email</a>
     </div>
   </aside>
   <!-- ===== NAVBAR END ===== -->
@@ -220,7 +220,7 @@ textarea {
 </div>
 
 <script>
-const scriptURL = "YOUR_GOOGLE_APPS_SCRIPT_URL"; // paste your Web App URL here
+const scriptURL = "https://script.google.com/macros/s/AKfycbwn3RebbLa979aX5noPkCOsPsLQ5eAe5yvRSqCrojoYFwfTrMtPUCMQutszur7sdMdg/exec"; // paste your Web App URL here
 const form = document.getElementById("contactForm");
 
 form.addEventListener("submit", e => {
@@ -240,6 +240,7 @@ form.addEventListener("submit", e => {
   })
   .then(res => document.getElementById("response").innerText = "Message Sent ✅")
   .catch(err => document.getElementById("response").innerText = "Error ❌");
+  form.reset();
 });
 </script>
 
